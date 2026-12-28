@@ -32,6 +32,10 @@ jobs:
         working-directory: ./project_files
         run: chmod +x gradlew
 
+      - name: Generate Debug Keystore
+        working-directory: ./project_files
+        run: keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build Debug APK
         working-directory: ./project_files
         run: ./gradlew assembleDebug
